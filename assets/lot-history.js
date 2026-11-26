@@ -51,7 +51,6 @@
     });
   }
   const xml=v=>String(v==null?'':v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-  function isAvailability(e){return ['available','reserved','rented','unverified'].includes(e.oldStatus) && ['available','reserved','rented','unverified'].includes(e.newStatus) && e.oldStatus!==e.newStatus;}
   function rows(entries){
     return entries.map(e=>{
       const date=e.changedAt && typeof e.changedAt.toDate==='function'?e.changedAt.toDate():null;
@@ -60,7 +59,6 @@
     });
   }
   async function workbook(entries,type='blob'){
-    entries=entries.filter(isAvailability);
     const zip=new root.JSZip();
     const headers=['Lot number','Previous status','New status','Requested by','Date (Saudi Arabia)','Time (Saudi Arabia)','Notes'];
     const values=[headers,...rows(entries)],end=values.length;
@@ -88,6 +86,6 @@
     const blob=await workbook(entries),url=URL.createObjectURL(blob),a=document.createElement('a');
     a.href=url;a.download='Al-Sharq-Lot-History-'+new Date().toISOString().slice(0,10)+'.xlsx';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
   }
-  root.LotHistory={isAvailability,names,ask,rows,workbook,download,mountFields,readFields,formError};
+  root.LotHistory={names,ask,rows,workbook,download,mountFields,readFields,formError};
   if(typeof module!=='undefined')module.exports=root.LotHistory;
 })(typeof window==='undefined'?globalThis:window);

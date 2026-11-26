@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 /* Decorative pins are not real inventory locations. Keep the caption clear of the tilted map. */
 /* Equal side columns keep navigation centered even without the right-hand CTA.
    Extra specificity prevents the base flex header below overriding this layout. */
