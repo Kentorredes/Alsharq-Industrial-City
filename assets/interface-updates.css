@@ -1,0 +1,36 @@
+/* Jubail interaction parity, adapted to Al Sharq's retained map engine. */
+.explorer-page .toolbar-actions>.pillBtn,.explorer-page .map-downloads summary,.explorer-page .viewToggle button{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:40px;min-height:40px;line-height:1.2;white-space:nowrap;vertical-align:middle;flex-shrink:0}
+.explorer-page .toolbar-actions>.pillBtn.hidden{display:none}
+.explorer-page .viewToggle{display:flex;align-items:center;box-sizing:border-box}
+.explorer-page .layout{position:relative}
+.explorer-page #btnMobileSidebarToggle,.tablet-panel-heading{display:none}
+#mapViewport[data-stamps-hidden] .stampImg,#mapViewport[data-stamps-hidden] .stampPositionControls,#mapViewport[data-stamps-hidden] .rotateBtn,#mapViewport[data-stamps-hidden] .rotateAngleLabel,#mapViewport[data-stamps-hidden] .sizeSliderWrap{display:none!important}
+.explorer-page .toolbar-actions>#stamp-visibility{order:10;gap:9px;padding:0 4px 0 12px;margin-inline-start:4px;border:0;border-radius:0;background:transparent;font-weight:500;cursor:pointer;color:inherit}
+.explorer-page .toolbar-actions>#stamp-visibility:hover{background:transparent}
+html[dir=rtl] .explorer-page .toolbar-actions>#stamp-visibility{order:-1}
+.stamp-switch-track{display:block;position:relative;width:42px;height:24px;flex:none;border-radius:999px;background:#ffffff40;border:1px solid #ffffff65;direction:ltr;transition:background .18s}
+.stamp-switch-thumb{position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:transform .18s}
+#stamp-visibility[aria-checked=true] .stamp-switch-track{background:#ffe69a;border-color:#ffe69a}
+#stamp-visibility[aria-checked=true] .stamp-switch-thumb{transform:translateX(18px);background:#31368d}
+#stamp-visibility:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:4px}
+@media(max-width:768px),(pointer:coarse) and (min-width:769px) and (max-width:1440px){
+ .explorer-page .toolbar-actions>.pillBtn,.explorer-page .map-downloads summary,.explorer-page .viewToggle button{height:44px;min-height:44px}
+ .explorer-page #btnMobileSidebarToggle{display:inline-flex}
+ .explorer-page .zoomCtl button{min-width:44px;min-height:44px}
+}
+@media(pointer:coarse) and (min-width:769px) and (max-width:1440px){
+ .explorer-page .sidebar{position:absolute;top:12px;bottom:auto;inset-inline-start:12px;inset-inline-end:auto;width:300px;max-width:calc(100% - 24px);max-height:calc(100% - 24px);height:auto;overflow-y:auto;overscroll-behavior:contain;z-index:100;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 30px #22265d30;transform:none}
+ .explorer-page .sidebar.mobileOpen{display:block}
+ .explorer-page .tablet-panel-heading{display:flex;align-items:center;justify-content:space-between;padding:6px 16px;border-bottom:1px solid var(--line);font-size:13px;gap:8px}
+ #tabletFiltersClose{min-width:44px;min-height:44px;background:transparent;border:0;font-size:24px;color:var(--ink)}
+ .explorer-page .sidebar .mobileDrawerHandle{display:none!important}
+ .explorer-page .sidebar .sb-section{padding:12px 16px}
+ .explorer-page .sidebar .legend-row{min-height:36px}
+ .explorer-page .sidebar .searchWrap input{font-size:16px}
+ .explorer-page #btnMobileSidebarToggle[aria-expanded=true]{background:#ffe69a;color:#31368d}
+}
+@media(prefers-reduced-motion:reduce){.stamp-switch-track,.stamp-switch-thumb{transition:none}}
+@media print{#stamp-visibility,.tablet-panel-heading{display:none!important}}
+
+.explorer-page .toolbar-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px;margin-inline-start:auto}
+@media(max-width:768px){.explorer-page .toolbar-actions{width:100%;gap:6px;justify-content:flex-start;margin:0}}
