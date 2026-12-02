@@ -16,7 +16,7 @@
   frame.setAttribute('aria-roledescription', 'carousel');
   const images = slides.map(([file, en], i) => {
     const img = document.createElement('img');
-    img.src = `assets/city/${file}.webp`;
+    img.src = `assets/${file}.webp?v=city-gallery-20261202`;
     img.alt = en;
     img.className = i === 0 ? 'active' : '';
     img.setAttribute('aria-hidden', String(i !== 0));
